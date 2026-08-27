@@ -1,0 +1,157 @@
+/* ==================== HEADER / NAVBAR ==================== */
+header {
+  background: #1aac83;
+  padding: 0 20px;
+}
+
+header .container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header a {
+  text-decoration: none;
+}
+
+header h1 {
+  color: #fff;
+  font-size: 1.4em;
+  letter-spacing: 1px;
+}
+
+/* ==================== PAGES ==================== */
+.pages {
+  max-width: 1400px;
+  padding: 20px;
+  margin: 0 auto;
+}
+
+/* ==================== HOME PAGE ==================== */
+.home {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 100px;
+  align-items: flex-start;
+}
+
+/* ==================== WORKOUT DETAILS CARD ==================== */
+.workout-details {
+  background: #fff;
+  border-radius: 4px;
+  margin: 10px auto;
+  padding: 20px;
+  position: relative;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.workout-details h4 {
+  margin: 0 0 10px 0;
+  font-size: 1.2em;
+  color: #333;
+  text-transform: uppercase;
+}
+
+.workout-details p {
+  margin: 0;
+  font-size: 0.9em;
+  color: #555;
+  line-height: 1.8em;
+}
+
+.workout-details span {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  cursor: pointer;
+  background: #1aac83;
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 0.8em;
+}
+
+.workout-details span:hover {
+  background: #148a68;
+}
+
+/* ==================== WORKOUT FORM ==================== */
+label,
+input {
+  display: block;
+}
+
+input {
+  padding: 10px;
+  margin-top: 6px;
+  margin-bottom: 20px;
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 0.95em;
+}
+
+input:focus {
+  outline: none;
+  border-color: #1aac83;
+}
+
+form.create {
+  background: #fff;
+  padding: 30px;
+  border-radius: 4px;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+form.create h3 {
+  font-size: 1.1em;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+form.create label {
+  font-size: 0.85em;
+  color: #555;
+  font-weight: 600;
+}
+
+button {
+  background: #1aac83;
+  border: 0;
+  color: #fff;
+  padding: 10px 20px;
+  font-family: 'Poppins', sans-serif;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.95em;
+  width: 100%;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #148a68;
+}
+
+/* ==================== ERROR MESSAGE ==================== */
+.error {
+  background: #ffefef;
+  border: 1px solid #e7195a;
+  color: #e7195a;
+  border-radius: 4px;
+  padding: 10px;
+  margin-top: 14px;
+  font-size: 0.85em;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+  .home {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
