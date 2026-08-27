@@ -3,6 +3,7 @@ const dotenv = require('dotenv')
 const mongoose = require('mongoose')
 const path = require('path')
 const workoutRoutes = require('./routes/workout')
+const authRoutes = require('./routes/auth')
 
 dotenv.config()
 
@@ -17,6 +18,7 @@ app.use((req, res, next) => {
 
 // API Routes
 app.use('/api/workouts', workoutRoutes)
+app.use('/api/auth', authRoutes)
 
 // Serve frontend in production
 if (process.env.NODE_ENV === 'production') {

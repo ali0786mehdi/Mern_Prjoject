@@ -15,11 +15,15 @@ const workoutSchema = new Schema(
     load: {
       type: Number,
       required: true
+    },
+    // Reference to the user who owns this workout
+    user_id: {
+      type: Schema.Types.ObjectId,
+      ref: 'User',
+      required: true
     }
   },
-  {
-    timestamps: true
-  }
+  { timestamps: true }
 )
 
 module.exports = mongoose.model('Workout', workoutSchema)

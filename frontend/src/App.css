@@ -13,6 +13,56 @@ header .container {
   justify-content: space-between;
 }
 
+/* Navbar nav links */
+.nav-links a,
+.nav-links {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.95em;
+  padding: 8px 16px;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.nav-links a:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+/* Navbar user info */
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-user span {
+  color: #fff;
+  font-size: 0.95em;
+}
+
+.logout-btn {
+  background: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+  padding: 8px 16px;
+  width: auto;
+  font-size: 0.9em;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.logout-btn:hover {
+  background: rgba(255,255,255,0.15);
+}
+
 header a {
   text-decoration: none;
 }
@@ -154,4 +204,36 @@ button:hover {
     grid-template-columns: 1fr;
     gap: 20px;
   }
+}
+
+
+/* ==================== AUTH PAGES ==================== */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+}
+
+.auth-form {
+  background: #fff;
+  padding: 40px;
+  border-radius: 4px;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-form h2 {
+  text-align: center;
+  margin-bottom: 24px;
+  color: #333;
+  font-size: 1.4em;
+}
+
+/* ==================== NO WORKOUTS ==================== */
+.no-workouts {
+  color: #999;
+  font-size: 1em;
+  margin-top: 20px;
 }
