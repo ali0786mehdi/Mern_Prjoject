@@ -51,11 +51,25 @@ exports.updateWorkout = async (req, res) => {
   if (!mongoose.Types.ObjectId.isValid(id)) {
     return res.status(400).json({ error: 'Invalid workout ID' })
   }
-  const workout = await Workout.findOneAndUpdate(
-    { _id: id, user_id: req.user._id },
-    req.body,
-    { new: true }
-  )
+  const changes = req.body
+  const allowed = ['title', 'load', 'reps']
+  if (!changes || typeof changes !== 'object' || Array.isArray(changes) ||
+      !Object.keys(changes).length || Object.keys(changes).some(key => !allowed.includes(key))) {
+    return res.status(400).json({ error: 'Update only title, load or reps' })
+  }
+  let workout
+  try {
+    workout = await Workout.findOneAndUpdate(
+      { _id: id, user_id: req.user._id },
+      { $set: changes },
+      { new: true, runValidators: true }
+    )
+  } catch (error) {
+    if (error.name === 'ValidationError' || error.name === 'CastError') {
+      return res.status(400).json({ error: 'Invalid workout fields' })
+    }
+    throw error
+  }
   if (!workout) {
     return res.status(404).json({ error: 'Workout not found' })
   }
