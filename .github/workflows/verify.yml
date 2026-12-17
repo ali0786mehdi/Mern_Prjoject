@@ -1,0 +1,26 @@
+name: Test workout deletion and build the React client
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: backend
+      - run: find backend -path '*/node_modules' -prune -o -name '*.js' -print0 | xargs -0 -n1 node --check
+      - run: npm install --no-audit --no-fund
+        working-directory: frontend
+      - run: npm test -- --watchAll=false --runInBand
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
