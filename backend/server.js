@@ -23,7 +23,7 @@ app.use('/api/auth', authRoutes)
 // Serve frontend in production
 if (process.env.NODE_ENV === 'production') {
   app.use(express.static(path.join(__dirname, '../frontend/build')))
-  app.get('*', (req, res) => {
+  app.get('/{*splat}', (req, res) => {
     res.sendFile(path.join(__dirname, '../frontend/build', 'index.html'))
   })
 }
@@ -38,5 +38,6 @@ mongoose.connect(process.env.MONGO_URI)
     })
   })
   .catch((error) => {
-    console.log(error)
+    console.error("Database connection failed. Check MONGO_URI and database availability.")
+    process.exitCode = 1
   })

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import WorkoutDetails from '../components/WorkoutDetails'
 import WorkoutForm from '../components/WorkoutForm'
 import { useWorkoutsContext } from '../hooks/useworkoutContext'
@@ -8,22 +8,28 @@ const Home = () => {
   const { workouts, dispatch } = useWorkoutsContext()
   const { user } = useAuthContext()
 
+  const [error, setError] = useState(null)
+
   useEffect(() => {
+    if (!user) return
+    const controller = new AbortController()
+    const { signal } = controller
     const fetchWorkouts = async () => {
-      const response = await fetch('/api/workouts', {
-        headers: {
-          'Authorization': `Bearer ${user.token}`
-        }
-      })
-      const json = await response.json()
-      if (response.ok) {
-        dispatch({ type: 'SET_WORKOUTS', payload: json })
+      try {
+        const response = await fetch('/api/workouts', {
+          signal,
+          headers: { Authorization: `Bearer ${user.token}` }
+        })
+        if (!response.ok) throw new Error()
+        const json = await response.json()
+        if (!signal.aborted) dispatch({ type: 'SET_WORKOUTS', payload: json })
+      } catch {
+        if (!signal.aborted) setError('Could not load workouts. Refresh or sign in again.')
       }
     }
-
-    if (user) {
-      fetchWorkouts()
-    }
+    setError(null)
+    fetchWorkouts()
+    return () => controller.abort()
   }, [dispatch, user])
 
   return (
@@ -36,7 +42,8 @@ const Home = () => {
           <p className="no-workouts">No workouts yet. Add your first one! 💪</p>
         )}
       </div>
-      <WorkoutForm />
+      {error && <p role="alert">{error}</p>}
+      {workouts && <WorkoutForm />}
     </div>
   )
 }

@@ -112,7 +112,7 @@ header h1 {
   line-height: 1.8em;
 }
 
-.workout-details span {
+.workout-details button {
   position: absolute;
   top: 20px;
   right: 20px;
@@ -125,7 +125,7 @@ header h1 {
   font-size: 0.8em;
 }
 
-.workout-details span:hover {
+.workout-details button:hover {
   background: #148a68;
 }
 
